@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f5">
+<title>For the Way You Bloom</title>
+<style>
+:root{--ink:#4b3037;--muted:#876d73;--rose:#c66f82;--rose2:#e9a9b5;--cream:#fff8f5;--line:#f0dfe0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+button{font:inherit}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:90px 22px 70px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#fff 0,#fff8f5 52%,#f8e7e5 100%)}
+.hero:before,.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(2px);opacity:.35;pointer-events:none}
+.hero:before{left:-160px;top:8%;background:radial-gradient(circle,#e8a4b2 0 2px,transparent 3px),radial-gradient(circle at 60% 60%,#f3c9ce,transparent 65%)}
+.hero:after{right:-170px;bottom:4%;background:radial-gradient(circle,#d98b9c 0 2px,transparent 3px),radial-gradient(circle at 40% 40%,#f3c9ce,transparent 65%)}
+.topline{font:11px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#a47780;margin-bottom:24px}
+h1{font-size:clamp(3rem,9vw,7rem);font-weight:400;line-height:.98;letter-spacing:-.055em;max-width:900px;margin:0 auto 24px}
+h1 em{color:var(--rose);font-weight:400}
+.lead{font-size:clamp(1.05rem,2.3vw,1.3rem);line-height:1.8;color:var(--muted);max-width:570px;margin:0 auto}
+.scroll{display:inline-flex;gap:10px;align-items:center;margin-top:48px;color:#a47780;text-decoration:none;font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.scroll span{font-size:20px;animation:bob 1.7s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.petal{position:absolute;opacity:.6;animation:float 12s ease-in-out infinite}
+.petal.one{top:18%;left:14%;font-size:30px}.petal.two{right:13%;top:25%;font-size:22px;animation-delay:-4s}.petal.three{bottom:17%;left:22%;font-size:24px;animation-delay:-7s}.petal.four{right:21%;bottom:14%;font-size:34px;animation-delay:-2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(12deg)}}
+section{padding:100px 22px}
+.wrap{max-width:980px;margin:auto}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);text-align:center;margin-bottom:17px}
+h2{text-align:center;font-weight:400;font-size:clamp(2.1rem,5vw,3.8rem);letter-spacing:-.04em;margin:0 0 26px}
+.intro{max-width:700px;margin:0 auto;text-align:center;font-size:1.18rem;line-height:1.95;color:var(--muted)}
+.flower-band{background:#f7e9e7;position:relative;overflow:hidden}
+.flower-band:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23d79aa5' stroke-opacity='.32' stroke-width='1.2'%3E%3Cpath d='M20 130 Q45 95 38 55 M38 80 Q15 60 12 43 Q35 42 38 80 M38 92 Q62 70 75 76 Q65 98 38 92'/%3E%3Ccircle cx='38' cy='45' r='8'/%3E%3Cpath d='M118 155 Q110 110 132 82 M127 105 Q105 90 105 72 Q127 75 127 105 M126 119 Q148 99 158 108 Q147 128 126 119'/%3E%3C/g%3E%3C/svg%3E");opacity:.75}
+.flower-band .wrap{position:relative}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.card{background:rgba(255,255,255,.72);border:1px solid rgba(220,174,180,.5);border-radius:18px;padding:30px 24px;text-align:center;backdrop-filter:blur(4px);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #a86f771a}
+.card .icon{font-size:32px;margin-bottom:15px}
+.card h3{font-size:1.35rem;font-weight:400;margin:0 0 12px}
+.card p{font:14px/1.8 Arial,sans-serif;color:var(--muted);margin:0}
+.note{max-width:760px;margin:0 auto;text-align:center;padding:52px 28px;border:1px solid var(--line);border-radius:22px;background:#fffdfb;box-shadow:0 20px 60px #8d58600b}
+.note p{font-size:1.2rem;line-height:2;color:var(--muted);margin:0}
+.note .signature{margin-top:28px;color:var(--rose);font-style:italic;font-size:1.5rem}
+.hands{display:block;width:min(100%,430px);margin:38px auto 0;filter:drop-shadow(0 12px 18px #b16d7820)}
+.final{background:#4b3037;color:#fff7f5;text-align:center;padding:100px 22px 85px;position:relative;overflow:hidden}
+.final h2{max-width:720px;margin:0 auto 20px}
+.final p{color:#e8cdd1;max-width:570px;margin:auto;font-size:1.12rem;line-height:1.9}
+.heart{color:#e9a9b5}
+footer{text-align:center;padding:20px;font:11px Arial,sans-serif;letter-spacing:.12em;color:#a88b90;background:#fff8f5}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:700px){section{padding:75px 20px}.cards{grid-template-columns:1fr;max-width:420px;margin:38px auto 0}.card{padding:26px 22px}.petal.one{left:7%;top:12%}.petal.two{right:7%;top:19%}.petal.three{left:8%;bottom:10%}.petal.four{right:8%;bottom:8%}.hero{padding-top:75px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="petal one">✿</span><span class="petal two">❀</span><span class="petal three">✿</span><span class="petal four">❀</span>
+  <div class="reveal visible">
+    <div class="topline">A little something, from my heart</div>
+    <h1>For the way<br>you <em>make life bloom.</em></h1>
+    <p class="lead">Some people make the world feel softer just by being in it. You are that kind of beautiful.</p>
+    <a class="scroll" href="#words">Read my little note <span>↓</span></a>
+  </div>
+</header>
+
+<section id="words">
+  <div class="wrap reveal">
+    <div class="eyebrow">If I could put it into words</div>
+    <h2>You are a beautiful kind of magic.</h2>
+    <p class="intro">There is something about you that words never quite manage to capture. Maybe it is your smile, the warmth in your eyes, or the way your presence can turn an ordinary moment into something I want to remember. You are pretty in a way that goes beyond what anyone sees — there is a gentleness and a light in you that makes you even more beautiful.</p>
+  </div>
+</section>
+
+<section class="flower-band">
+  <div class="wrap reveal">
+    <div class="eyebrow">A few things I adore</div>
+    <h2>Like flowers, you make things brighter.</h2>
+    <div class="cards">
+      <article class="card"><div class="icon">🌷</div><h3>Your smile</h3><p>It feels like the first warm morning after a long rainy day — simple, lovely, and impossible not to notice.</p></article>
+      <article class="card"><div class="icon">🌸</div><h3>Your beauty</h3><p>Not just in the way you look, but in the little things that make you unmistakably, wonderfully you.</p></article>
+      <article class="card"><div class="icon">🌹</div><h3>Your presence</h3><p>Even an ordinary day feels a little more special when I get to share a moment with you.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow">A note, just for you</div>
+    <h2>If you could see yourself through my eyes…</h2>
+    <div class="note">
+      <p>You would see someone truly lovely. Someone whose beauty doesn't need to ask for attention, because it quietly stays in people's hearts. I don't know how to measure how much I care about you; I only know that my days feel sweeter because you are part of them. I hope you never forget how special you are, how deeply you are appreciated, and how much happiness your existence brings.</p>
+      <div class="signature">With all my heart <span class="heart">♥</span></div>
+    </div>
+    <!-- A simple original line illustration: two hands gently meeting, surrounded by flowers. -->
+    <svg class="hands" viewBox="0 0 440 250" role="img" aria-label="Illustration of two hands gently holding, with little flowers">
+      <g fill="none" stroke="#b97883" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 188 C72 172 101 145 131 121 C144 110 158 109 170 119 L205 146 C216 154 227 151 235 143 C244 134 240 122 229 114 L183 82 C169 72 165 59 173 51 C181 43 193 48 203 56 L268 103 C282 113 298 112 309 102 C320 91 315 77 303 69 L259 39 C246 30 243 17 251 10 C260 3 271 9 281 17 L355 73 C383 94 394 126 380 153 C365 183 332 201 296 202 L201 205 C151 207 113 221 80 238"/>
+        <path d="M412 188 C378 174 356 155 335 139 C322 129 310 129 300 137 L270 161 C259 170 246 168 239 158"/>
+        <path d="M173 51 C158 40 148 31 137 23 C126 15 114 20 115 32 C116 43 131 55 146 67"/>
+        <path d="M251 10 C239 0 228 0 223 10 C218 20 229 31 242 40"/>
+      </g>
+      <g fill="#d98e9d" opacity=".9">
+        <circle cx="91" cy="47" r="6"/><circle cx="105" cy="34" r="5"/><circle cx="119" cy="48" r="6"/><circle cx="105" cy="61" r="5"/>
+        <circle cx="350" cy="36" r="6"/><circle cx="365" cy="23" r="5"/><circle cx="378" cy="38" r="6"/><circle cx="364" cy="51" r="5"/>
+      </g>
+      <g fill="none" stroke="#b97883" stroke-width="2">
+        <path d="M105 34 Q94 13 79 15 M119 48 Q140 40 148 51 M365 23 Q350 5 338 10 M378 38 Q398 31 408 42"/>
+        <path d="M60 96 Q77 78 91 85 M385 93 Q400 76 417 80"/>
+      </g>
+      <g fill="#91a98b"><path d="M78 15 Q56 7 61 29 Q76 30 78 15Z"/><path d="M148 51 Q166 43 166 61 Q151 66 148 51Z"/><path d="M338 10 Q320 1 321 20 Q335 25 338 10Z"/><path d="M408 42 Q426 34 428 53 Q413 58 408 42Z"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="final">
+  <div class="reveal">
+    <div class="eyebrow" style="color:#e9a9b5">One last thing</div>
+    <h2>Thank you for being <span style="color:#e9a9b5;font-style:italic">you.</span></h2>
+    <p>No grand words can fully explain what you mean to me. So let this little page say it simply: you are admired, you are appreciated, and you are loved. <span class="heart">♥</span></p>
+  </div>
+</section>
+<footer>MADE WITH CARE, JUST FOR YOU · ✿</footer>
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
